@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Orna Princess</title>
+    <style>
+        /* ফন্ট ইমপোর্ট */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Nunito:wght@400;700&family=Playfair+Display:ital,wght@1,500&display=swap');
+
+        /* বডি ডিজাইন */
+        body {
+            background-color: #fdf6e3;
+            background-image: radial-gradient(#ffe4e1 15%, transparent 16%),
+                              radial-gradient(#ffe4e1 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* মেইন কার্ড */
+        .card-container {
+            background: #fff;
+            width: 90%;
+            max-width: 480px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            text-align: center;
+            border: 8px solid #faebd7;
+        }
+
+        /* স্টিকার এনিমেশন */
+        .cute-sticker {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 3s ease-in-out infinite;
+            z-index: 10;
+        }
+        .panda { top: -25px; left: -15px; transform: rotate(-10deg); }
+        .cat { top: -25px; right: -15px; transform: rotate(10deg); }
+        .butterfly { bottom: 120px; right: -25px; font-size: 2rem; animation-duration: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #d87093;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            margin-top: 0;
+        }
+
+        /* আপলোড বাটন ডিজাইন */
+        .upload-wrapper {
+            margin-bottom: 10px;
+            transition: opacity 0.5s ease;
+        }
+        
+        .btn-upload {
+            border: 2px dashed #d87093;
+            color: #d87093;
+            background-color: white;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+            box-shadow: 0 2px 5px rgba(216, 112, 147, 0.2);
+        }
+
+        .btn-upload:hover {
+            background-color: #ffe4e1;
+            transform: scale(1.05);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        /* ছবির ফ্রেম */
+        .photo-frame {
+            background: white;
+            padding: 10px 10px 45px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: rotate(-2deg);
+            margin: 10px auto;
+            width: 85%;
+            position: relative;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            display: block;
+        }
+
+        .tape {
+            background-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 35px;
+            z-index: 5;
+        }
+
+        /* মেসেজ বক্স */
+        .message-box {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #fff0f5;
+            border-radius: 10px;
+            border: 2px dashed #ffb6c1;
+            position: relative;
+        }
+
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #5d4037;
+            line-height: 1.5;
+            margin: 10px 0;
+        }
+
+        .signature {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #d87093;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <div class="cute-sticker panda">🐼</div>
+        <div class="cute-sticker cat">🐱</div>
+        <div class="cute-sticker butterfly">🦋</div>
+
+        <h1>Happy Birthday! ✨</h1>
+
+        <div class="upload-wrapper" id="upload-section">
+            <label for="file-upload" class="btn-upload">
+                📸 Choose Photo Here
+            </label>
+            <input id="file-upload" type="file" accept="image/*" onchange="loadFile(event)"/>
+        </div>
+
+        <div class="photo-frame">
+            <div class="tape"></div>
+            <img id="output-image" src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2Q1bnJ3Z3B6aHZxcGh4Nmh6Z3B6aHZxcGh4Nmh6Z3B6aHZxcGh4NiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/L33QjV0ZqZ2lW/giphy.gif" alt="Birthday Photo">
+        </div>
+
+        <div class="message-box">
+            <span style="font-size: 1.2rem;">🌹 🌿 🌹</span>
+            <p class="message-text">
+                Happy Birthday, <strong>Orna Princess</strong>. <br>
+                I hope your day becomes full of fun, smiles, and lots of gifts. 
+                Stay happy always and keep spreading your cute energy everywhere.
+            </p>
+            <p class="signature">From Joy Mama ❤️</p>
+            <span style="font-size: 1.2rem;">🌿 🌹 🌿</span>
+        </div>
+    </div>
+
+    <script>
+        var loadFile = function(event) {
+            var image = document.getElementById('output-image');
+            var uploadSection = document.getElementById('upload-section');
+
+            // ছবি লোড করা
+            image.src = URL.createObjectURL(event.target.files[0]);
+            
+            // ছবি সিলেক্ট করার সাথে সাথে আপলোড বাটনটি রিমুভ (Remove) করে দেওয়া
+            if (event.target.files[0]) {
+                uploadSection.style.display = 'none'; // বাটন গায়েব হয়ে যাবে
+            }
+
+            image.onload = function() {
+                URL.revokeObjectURL(image.src) 
+            }
+        };
+    </script>
+
+</body>
+</html>
